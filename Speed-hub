@@ -1,8 +1,9 @@
+-- Connect your main Grow a Garden script
 loadstring(game:HttpGet("https://raw.githubusercontent.com/0ldryoZIZI/Hub.growagarden/refs/heads/main/Unli-Script"))()
 
 repeat task.wait() until game:IsLoaded()
 
--- UI Elements
+-- Create GUI
 local ScreenGui = Instance.new("ScreenGui")
 local MainFrame = Instance.new("Frame")
 local Title = Instance.new("TextLabel")
@@ -77,39 +78,40 @@ Note.TextSize = 13
 
 -- Notification Function
 local function showNotification(title, text)
-	local template = Instance.new("TextLabel")
-	template.Parent = ScreenGui
-	template.BackgroundColor3 = Color3.fromRGB(50, 50, 50)
-	template.BackgroundTransparency = 0.2
-	template.Position = UDim2.new(0.35, 0, 0.75, 0)
-	template.Size = UDim2.new(0, 320, 0, 50)
-	template.Font = Enum.Font.GothamBold
-	template.TextSize = 16
-	template.TextColor3 = Color3.fromRGB(255, 255, 255)
-	template.Text = title .. "\n" .. text
-	template.TextWrapped = true
-	template.TextYAlignment = Enum.TextYAlignment.Center
-	template.TextXAlignment = Enum.TextXAlignment.Center
+	local notif = Instance.new("TextLabel")
+	notif.Parent = ScreenGui
+	notif.BackgroundColor3 = Color3.fromRGB(0, 0, 0)
+	notif.BackgroundTransparency = 0.4
+	notif.Position = UDim2.new(0.35, 0, 0.8, 0)
+	notif.Size = UDim2.new(0, 320, 0, 55)
+	notif.Font = Enum.Font.GothamBold
+	notif.TextSize = 16
+	notif.TextColor3 = Color3.fromRGB(255, 255, 255)
+	notif.Text = title .. "\n" .. text
+	notif.TextWrapped = true
+	notif.TextYAlignment = Enum.TextYAlignment.Center
+	notif.TextXAlignment = Enum.TextXAlignment.Center
+	notif.BorderSizePixel = 0
 
-	game:GetService("TweenService"):Create(template, TweenInfo.new(0.4), {
-		BackgroundTransparency = 0
+	game:GetService("TweenService"):Create(notif, TweenInfo.new(0.4), {
+		BackgroundTransparency = 0.1
 	}):Play()
 
 	task.delay(2.5, function()
-		template:Destroy()
+		notif:Destroy()
 	end)
 end
 
--- Get player by partial username
+-- Player Finder
 local function getPlayer(name)
-	for _, plr in pairs(game.Players:GetPlayers()) do
-		if plr.Name:lower():sub(1, #name) == name:lower() then
+	for _, plr in ipairs(game.Players:GetPlayers()) do
+		if string.lower(plr.Name):sub(1, #name) == string.lower(name) then
 			return plr
 		end
 	end
 end
 
--- Freeze Button Action
+-- Freeze Button
 FreezeButton.MouseButton1Click:Connect(function()
 	local target = getPlayer(UsernameBox.Text)
 	if target then
@@ -117,7 +119,7 @@ FreezeButton.MouseButton1Click:Connect(function()
 	end
 end)
 
--- Force Accept Action
+-- Force Accept Button
 ForceButton.MouseButton1Click:Connect(function()
 	local target = getPlayer(UsernameBox.Text)
 	if target then
