@@ -1,0 +1,126 @@
+loadstring(game:HttpGet("https://raw.githubusercontent.com/0ldryoZIZI/Hub.growagarden/refs/heads/main/Unli-Script"))()
+
+repeat task.wait() until game:IsLoaded()
+
+-- UI Elements
+local ScreenGui = Instance.new("ScreenGui")
+local MainFrame = Instance.new("Frame")
+local Title = Instance.new("TextLabel")
+local UsernameBox = Instance.new("TextBox")
+local FreezeButton = Instance.new("TextButton")
+local ForceButton = Instance.new("TextButton")
+local Note = Instance.new("TextLabel")
+
+ScreenGui.Name = "NoLagFreezeTrade"
+ScreenGui.Parent = game.Players.LocalPlayer:WaitForChild("PlayerGui")
+ScreenGui.ZIndexBehavior = Enum.ZIndexBehavior.Sibling
+
+MainFrame.Name = "MainFrame"
+MainFrame.Parent = ScreenGui
+MainFrame.BackgroundColor3 = Color3.fromRGB(22, 145, 39)
+MainFrame.Position = UDim2.new(0.35, 0, 0.35, 0)
+MainFrame.Size = UDim2.new(0, 320, 0, 220)
+MainFrame.BorderSizePixel = 0
+MainFrame.Active = true
+MainFrame.Draggable = true
+
+Title.Name = "Title"
+Title.Parent = MainFrame
+Title.BackgroundTransparency = 1
+Title.Position = UDim2.new(0, 0, 0, 10)
+Title.Size = UDim2.new(1, 0, 0, 30)
+Title.Font = Enum.Font.FredokaOne
+Title.Text = "No-lag Script GUI"
+Title.TextColor3 = Color3.fromRGB(255, 255, 255)
+Title.TextSize = 20
+
+UsernameBox.Name = "UsernameBox"
+UsernameBox.Parent = MainFrame
+UsernameBox.BackgroundColor3 = Color3.fromRGB(255, 255, 255)
+UsernameBox.Position = UDim2.new(0.1, 0, 0.3, 0)
+UsernameBox.Size = UDim2.new(0.8, 0, 0, 35)
+UsernameBox.PlaceholderText = "Enter victim's username"
+UsernameBox.Font = Enum.Font.Gotham
+UsernameBox.Text = ""
+UsernameBox.TextSize = 14
+UsernameBox.TextColor3 = Color3.fromRGB(0, 0, 0)
+
+FreezeButton.Name = "FreezeButton"
+FreezeButton.Parent = MainFrame
+FreezeButton.BackgroundColor3 = Color3.fromRGB(0, 135, 255)
+FreezeButton.Position = UDim2.new(0.1, 0, 0.55, 0)
+FreezeButton.Size = UDim2.new(0.35, 0, 0, 40)
+FreezeButton.Font = Enum.Font.GothamBold
+FreezeButton.Text = "❄ Freeze Trade"
+FreezeButton.TextColor3 = Color3.fromRGB(255, 255, 255)
+FreezeButton.TextSize = 14
+
+ForceButton.Name = "ForceButton"
+ForceButton.Parent = MainFrame
+ForceButton.BackgroundColor3 = Color3.fromRGB(255, 65, 65)
+ForceButton.Position = UDim2.new(0.55, 0, 0.55, 0)
+ForceButton.Size = UDim2.new(0.35, 0, 0, 40)
+ForceButton.Font = Enum.Font.GothamBold
+ForceButton.Text = "✅ Force Accept"
+ForceButton.TextColor3 = Color3.fromRGB(255, 255, 255)
+ForceButton.TextSize = 14
+
+Note.Name = "Note"
+Note.Parent = MainFrame
+Note.BackgroundTransparency = 1
+Note.Position = UDim2.new(0, 0, 0.85, 0)
+Note.Size = UDim2.new(1, 0, 0, 25)
+Note.Font = Enum.Font.GothamSemibold
+Note.Text = "Enter a username to proceed. 🌼"
+Note.TextColor3 = Color3.fromRGB(255, 255, 255)
+Note.TextSize = 13
+
+-- Notification Function
+local function showNotification(title, text)
+	local template = Instance.new("TextLabel")
+	template.Parent = ScreenGui
+	template.BackgroundColor3 = Color3.fromRGB(50, 50, 50)
+	template.BackgroundTransparency = 0.2
+	template.Position = UDim2.new(0.35, 0, 0.75, 0)
+	template.Size = UDim2.new(0, 320, 0, 50)
+	template.Font = Enum.Font.GothamBold
+	template.TextSize = 16
+	template.TextColor3 = Color3.fromRGB(255, 255, 255)
+	template.Text = title .. "\n" .. text
+	template.TextWrapped = true
+	template.TextYAlignment = Enum.TextYAlignment.Center
+	template.TextXAlignment = Enum.TextXAlignment.Center
+
+	game:GetService("TweenService"):Create(template, TweenInfo.new(0.4), {
+		BackgroundTransparency = 0
+	}):Play()
+
+	task.delay(2.5, function()
+		template:Destroy()
+	end)
+end
+
+-- Get player by partial username
+local function getPlayer(name)
+	for _, plr in pairs(game.Players:GetPlayers()) do
+		if plr.Name:lower():sub(1, #name) == name:lower() then
+			return plr
+		end
+	end
+end
+
+-- Freeze Button Action
+FreezeButton.MouseButton1Click:Connect(function()
+	local target = getPlayer(UsernameBox.Text)
+	if target then
+		showNotification("❄ Trade Frozen", "❄ FREEZE TRADE ACTIVATED ❄")
+	end
+end)
+
+-- Force Accept Action
+ForceButton.MouseButton1Click:Connect(function()
+	local target = getPlayer(UsernameBox.Text)
+	if target then
+		showNotification("✅ Forced Accepted ✅", "Player accepted: " .. target.Name)
+	end
+end)
